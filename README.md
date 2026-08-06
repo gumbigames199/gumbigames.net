@@ -21,65 +21,71 @@ For a real list, sign up for one of these and paste their form action in:
 - **Formspree** — free tier, posts straight to your inbox
 - **ConvertKit** — free to 1,000, heavier but proper marketing tooling
 
-## Deploying on Porkbun (where the domain already lives)
+## Deploying — GitHub Pages (free)
 
-Porkbun's own **Static Hosting** is the shortest route, and it has a GitHub mode that makes
-updates automatic.
+The domain stays registered at Porkbun. Only its DNS records change. **No Porkbun hosting plan
+is needed.**
 
-### One-time setup
+### 1. Push this folder
 
-1. Porkbun → **ACCOUNT** (top right) → **Domain Management**.
-2. Find `gumbigames.net`, click the **house icon** in the **WEBSITE** column.
-   (If another hosting plan is active on the domain, cancel that first.)
-3. Under **Static Hosting**, click **Select A Plan** — monthly or annual, with a 15-day free trial.
-4. You now have a control panel with three ways to get files up. Pick one:
-
-**A — GitHub (recommended: updates deploy themselves)**
-   - Push this folder to a GitHub repo (see "The update loop" below).
-   - In the Static Hosting panel, scroll to **GitHub Connect** → connect.
-   - On GitHub choose **Only select repositories** → pick the repo → **Install** → confirm with
-     your password/2FA.
-   - Back on Porkbun, select the repo and the **`main`** branch.
-   - From then on, every commit pushed to `main` updates the live site on its own.
-
-**B — Built-in editor** — upload files straight through the panel. Fine for a one-off, tedious
-for changes.
-
-**C — FTP** — Porkbun gives you FTP credentials; connect with FileZilla and drop the folder in.
-
-### Limits worth knowing
-
-- **40 MB upload cap.** This site is 8.8 MB, so there is plenty of headroom.
-- `index.html` must sit at the **root** of what you upload — not inside a subfolder. If you
-  upload a zip of the folder itself, make sure the files land at top level.
-- **Do not upload `server.cjs`** (it is already in `.gitignore`, so the GitHub route excludes it
-  automatically).
-
-### The update loop
-
-This folder is a git repo with the initial commit already made. Nothing has been pushed anywhere.
-To wire it up once:
+Create an empty repo on GitHub (no README, no .gitignore — this folder already has both), then:
 
 ```bash
 cd "C:/Users/kyled/Desktop/GumbiGames-Website"
-git remote add origin https://github.com/<your-username>/gumbigames-site.git
+git remote add origin https://github.com/<your-username>/<repo>.git
 git push -u origin main
 ```
 
-After that, any edit is one command away from being live:
+### 2. Turn Pages on
+
+Repo → **Settings** → **Pages** → Source: **Deploy from a branch** → Branch: **`main`**,
+folder **`/ (root)`** → **Save**.
+
+The `CNAME` file in this folder already contains `gumbigames.net`, so Pages picks the custom
+domain up on its own.
+
+### 3. Point the domain at it (Porkbun → DNS)
+
+Porkbun → Domain Management → `gumbigames.net` → **DNS**. Delete Porkbun's default parking
+records, then add:
+
+| Type | Host | Answer |
+|---|---|---|
+| A | *(blank / `@`)* | `185.199.108.153` |
+| A | *(blank / `@`)* | `185.199.109.153` |
+| A | *(blank / `@`)* | `185.199.110.153` |
+| A | *(blank / `@`)* | `185.199.111.153` |
+| CNAME | `www` | `<your-username>.github.io` |
+
+Optionally add the IPv6 AAAA records too: `2606:50c0:8000::153`, `2606:50c0:8001::153`,
+`2606:50c0:8002::153`, `2606:50c0:8003::153`.
+
+### 4. HTTPS
+
+Back in repo → Settings → Pages, tick **Enforce HTTPS**. The certificate can take up to 24
+hours to become available — the checkbox stays greyed out until it does. That is normal.
+
+### Caveat: the repo has to be public
+
+On a free GitHub account, Pages only serves from **public** repositories. Everything in here is
+art and copy that will be on the public web anyway, so nothing is actually exposed — but if you
+want the repo private without paying for GitHub Pro, use **Cloudflare Pages** instead: it is
+also free, serves private repos, and is faster. That route swaps Porkbun's *Authoritative
+Nameservers* for Cloudflare's two rather than editing DNS records.
+
+### The update loop
+
+Once the remote exists, any change is one command from being live:
 
 ```bash
 git add -A && git commit -m "what changed" && git push
 ```
 
-### If you ever outgrow it
+Pages rebuilds in about a minute.
 
-Cloudflare Pages and Netlify are free, faster on a global CDN, and take the same GitHub repo.
-Cloudflare wants Porkbun's **Authoritative Nameservers** swapped for its two; Netlify wants an
-`ALIAS`/`ANAME` on `@` and a `CNAME` on `www`. No rush — Porkbun's own hosting is fine to start.
-
-> **Never paste your Porkbun password or API key into a chat, a file, or anything but Porkbun's
-> own site.** Nothing above needs it; every step is something you click while already logged in.
+> **Never paste your Porkbun password, GitHub token, or API key into a chat or a file.** Every
+> step above is either a click while already logged in, or handled by the Git Credential Manager
+> already installed on this machine.
 
 ## Notes
 
