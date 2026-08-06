@@ -21,39 +21,65 @@ For a real list, sign up for one of these and paste their form action in:
 - **Formspree** — free tier, posts straight to your inbox
 - **ConvertKit** — free to 1,000, heavier but proper marketing tooling
 
-## Deploying
+## Deploying on Porkbun (where the domain already lives)
 
-You bought the domain at Porkbun. Porkbun sells hosting, but for a static site there are free
-options that are faster and easier to update. My recommendation is **Cloudflare Pages**.
+Porkbun's own **Static Hosting** is the shortest route, and it has a GitHub mode that makes
+updates automatic.
 
-### Recommended — Cloudflare Pages (free, fast, free SSL)
+### One-time setup
 
-1. Put this folder in a GitHub repo (or use Cloudflare's direct-upload option and skip Git).
-2. At <https://dash.cloudflare.com> → Workers & Pages → Create → Pages.
-3. Connect the repo. **Framework preset: None. Build command: leave blank. Output directory: `/`.**
-4. Deploy. You get a `*.pages.dev` URL immediately.
-5. Pages → your project → Custom domains → add `gumbigames.net` and `www.gumbigames.net`.
-6. Cloudflare shows you two nameservers. In **Porkbun → Domain Management → gumbigames.net →
-   Authoritative Nameservers**, replace Porkbun's with Cloudflare's two.
-7. Wait for propagation (usually under an hour). SSL is automatic.
+1. Porkbun → **ACCOUNT** (top right) → **Domain Management**.
+2. Find `gumbigames.net`, click the **house icon** in the **WEBSITE** column.
+   (If another hosting plan is active on the domain, cancel that first.)
+3. Under **Static Hosting**, click **Select A Plan** — monthly or annual, with a 15-day free trial.
+4. You now have a control panel with three ways to get files up. Pick one:
 
-### Alternative — Netlify (no Git required)
+**A — GitHub (recommended: updates deploy themselves)**
+   - Push this folder to a GitHub repo (see "The update loop" below).
+   - In the Static Hosting panel, scroll to **GitHub Connect** → connect.
+   - On GitHub choose **Only select repositories** → pick the repo → **Install** → confirm with
+     your password/2FA.
+   - Back on Porkbun, select the repo and the **`main`** branch.
+   - From then on, every commit pushed to `main` updates the live site on its own.
 
-1. <https://app.netlify.com/drop> — literally drag this folder onto the page.
-2. Site settings → Domain management → Add custom domain → `gumbigames.net`.
-3. Netlify gives you DNS records. In **Porkbun → DNS**, add:
-   - `ALIAS` or `ANAME` on the root `@` → `<your-site>.netlify.app`
-   - `CNAME` on `www` → `<your-site>.netlify.app`
+**B — Built-in editor** — upload files straight through the panel. Fine for a one-off, tedious
+for changes.
 
-### Alternative — Porkbun's own static hosting
+**C — FTP** — Porkbun gives you FTP credentials; connect with FileZilla and drop the folder in.
 
-Porkbun offers Static Hosting under the domain's management page. Upload the folder contents
-via their file manager. Simplest if you want everything in one account; slower to update, and
-you lose the drag-and-drop redeploy.
+### Limits worth knowing
 
-**Whichever you pick: do not paste your Porkbun password or API key anywhere except Porkbun's
-own site.** None of the above needs it — they use nameserver or DNS-record changes you make
-yourself while logged in.
+- **40 MB upload cap.** This site is 8.8 MB, so there is plenty of headroom.
+- `index.html` must sit at the **root** of what you upload — not inside a subfolder. If you
+  upload a zip of the folder itself, make sure the files land at top level.
+- **Do not upload `server.cjs`** (it is already in `.gitignore`, so the GitHub route excludes it
+  automatically).
+
+### The update loop
+
+This folder is a git repo with the initial commit already made. Nothing has been pushed anywhere.
+To wire it up once:
+
+```bash
+cd "C:/Users/kyled/Desktop/GumbiGames-Website"
+git remote add origin https://github.com/<your-username>/gumbigames-site.git
+git push -u origin main
+```
+
+After that, any edit is one command away from being live:
+
+```bash
+git add -A && git commit -m "what changed" && git push
+```
+
+### If you ever outgrow it
+
+Cloudflare Pages and Netlify are free, faster on a global CDN, and take the same GitHub repo.
+Cloudflare wants Porkbun's **Authoritative Nameservers** swapped for its two; Netlify wants an
+`ALIAS`/`ANAME` on `@` and a `CNAME` on `www`. No rush — Porkbun's own hosting is fine to start.
+
+> **Never paste your Porkbun password or API key into a chat, a file, or anything but Porkbun's
+> own site.** Nothing above needs it; every step is something you click while already logged in.
 
 ## Notes
 
