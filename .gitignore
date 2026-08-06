@@ -1,0 +1,7 @@
+# Local preview helper — never deploy this
+server.cjs
+
+# OS noise
+Thumbs.db
+Desktop.ini
+.DS_Store

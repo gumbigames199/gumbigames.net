@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="slime" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8ed69a"/>
+      <stop offset="55%" stop-color="#4fae5b"/>
+      <stop offset="100%" stop-color="#1d5a26"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="12" fill="#0d0b09"/>
+  <!-- d20 silhouette in studio green -->
+  <path d="M32 8 55 21v22L32 56 9 43V21z" fill="url(#slime)" stroke="#d9ab3f" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M32 8 20 30h24zM9 21l11 9M55 21l-12 9M20 30l12 26 12-26zM20 30H9v13M44 30h11v13" fill="none" stroke="#0d0b09" stroke-width="2" stroke-linejoin="round" opacity=".55"/>
+</svg>
