@@ -3,28 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GumbiGames — Calle: The Final Page</title>
-<meta name="description" content="GumbiGames is a solo studio building Calle, a tactical board game where champions are living Character Sheets and history is the thing worth fighting for.">
+<title>GumbiGames</title>
+<meta name="description" content="GumbiGames is a one-person game studio. We make tactical games with dice in them.">
 
-<!-- Social preview -->
-<meta property="og:title" content="Calle: The Final Page — GumbiGames">
-<meta property="og:description" content="Deploy champions, claim ground, hold the Wardstones. A tactical board game about who gets to write history.">
-<meta property="og:image" content="https://gumbigames.net/assets/hero.jpg">
+<meta property="og:title" content="GumbiGames">
+<meta property="og:description" content="A one-person game studio. We make tactical games with dice in them.">
+<meta property="og:image" content="https://gumbigames.net/assets/logo.jpg">
 <meta property="og:url" content="https://gumbigames.net">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d0b09">
 
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
 </head>
-<body>
+<body class="studio">
 
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
-    <a class="brand" href="#top" aria-label="GumbiGames home">
+    <a class="brand" href="/" aria-label="GumbiGames home">
       <span class="brand-mark" aria-hidden="true"></span>
       <span class="brand-text">Gumbi<em>Games</em></span>
     </a>
@@ -34,12 +33,9 @@
         <span class="bars" aria-hidden="true"></span>
       </button>
       <ul class="nav-links" id="navLinks">
-        <li><a href="#game">The Game</a></li>
-        <li><a href="#play">How It Plays</a></li>
-        <li><a href="#world">The World</a></li>
-        <li><a href="#cast">Cast</a></li>
-        <li><a href="#collect">Collection</a></li>
-        <li><a href="#studio">Studio</a></li>
+        <li><a href="#games">Games</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
   </div>
@@ -47,223 +43,90 @@
 
 <main id="main">
 
-  <!-- ============ HERO ============ -->
-  <section class="hero" id="top">
-    <div class="hero-art" role="img" aria-label="A candlelit tavern table with a Calle sign, cards, dice and a grid board laid out for play"></div>
-    <div class="hero-veil" aria-hidden="true"></div>
-    <div class="wrap hero-inner">
-      <p class="eyebrow">A GumbiGames title</p>
-      <h1 class="hero-title">Calle<span class="sub">The Final Page</span></h1>
-      <p class="lede">
-        Everything that lives, dies, or becomes legend is written in the Grand Ledger — and
-        someone has started erasing names. You arrive with no entry at all.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="#game">See the game</a>
-        <!-- SWAP: point this at your Steam / itch page when it exists -->
+  <!-- ============ STUDIO HERO ============ -->
+  <section class="studio-hero" id="top">
+    <div class="wrap studio-hero-inner">
+      <img class="studio-wordmark" src="/assets/logo.jpg"
+           alt="GumbiGames — gothic lettering in green slime and gold, dripping over scattered dice."
+           width="1400" height="788" fetchpriority="high">
+      <p class="studio-tag">A one-person game studio.<br>We make tactical games with dice in them.</p>
+      <div class="cta-row center-row">
+        <a class="btn btn-primary" href="#games">See the games</a>
         <a class="btn btn-ghost" href="https://discord.gg/guRpmDmBG" target="_blank" rel="noopener">Join the Discord</a>
       </div>
-      <p class="status"><span class="dot" aria-hidden="true"></span> In development · Solo-built · Playtesting soon</p>
     </div>
   </section>
 
-  <!-- ============ THE GAME ============ -->
-  <section class="band" id="game">
+  <!-- ============ GAMES ============ -->
+  <section class="band" id="games">
     <div class="wrap">
-      <p class="kicker">What it is</p>
-      <h2>A tactical board game about who gets to write history</h2>
-      <div class="two-col">
-        <div class="prose">
+      <p class="kicker">Games</p>
+      <h2>What we're building</h2>
+
+      <a class="game-card" href="/calle/">
+        <div class="game-art">
+          <img src="/assets/hero.jpg"
+               alt="A candlelit tavern table with a Calle sign, cards, dice and a grid board laid out for play."
+               width="1672" height="941" loading="lazy" decoding="async">
+        </div>
+        <div class="game-body">
+          <p class="game-status"><span class="dot" aria-hidden="true"></span> In development</p>
+          <h3>Calle<span>The Final Page</span></h3>
           <p>
-            <strong>Calle</strong> is played on a 25×25 board between two warbands. Your champions are
-            Character Sheets — real cards, with real numbers — and deploying one stamps its class shape
-            onto the ground as territory you own.
+            A tactical board game on a 25×25 grid. Deploy champions as five-square shapes that claim
+            the ground beneath them, hold the Wardstones, and take the enemy Citadel — in a realm
+            where every life is an entry in a ledger someone has started erasing.
           </p>
+          <p class="game-meta">Tactics · Deckbuilding · Single-player campaign · PC</p>
+          <span class="game-go">Explore Calle →</span>
+        </div>
+      </a>
+
+      <div class="game-card soon" aria-hidden="false">
+        <div class="game-body wide">
+          <p class="game-status muted-status">In the workshop</p>
+          <h3>Something next</h3>
           <p>
-            You can only walk on ground you have claimed. So every deployment is two decisions at once:
-            <em>who</em> fights, and <em>where the road goes next</em>.
-          </p>
-          <p>
-            Hold the most Wardstones when the twenty-fifth round closes and the field is yours. Or take
-            the bolder road — win two stones, put a champion on the enemy Citadel, and hold it for three
-            turns while they try to pull you off it.
+            There is a second thing in pieces on the bench. It is not ready to be talked about, and
+            talking about it early has never once made a game better. The Discord finds out first.
           </p>
         </div>
-        <figure class="shot">
-          <img src="assets/board.jpg" alt="The Calle battlefield: a large grid board with the three yellow Wardstones on the centre line, a hand of champion cards along the bottom and a battle log at the right." loading="lazy" decoding="async" width="1500" height="844">
-          <figcaption>Three Wardstones. Two Citadels. Twenty-five rounds.</figcaption>
-        </figure>
       </div>
     </div>
   </section>
 
-  <!-- ============ HOW IT PLAYS ============ -->
-  <section class="band alt" id="play">
-    <div class="wrap">
-      <p class="kicker">How it plays</p>
-      <h2>Old rules, honestly rolled</h2>
-      <ul class="feature-grid">
-        <li>
-          <h3>The d20 decides</h3>
-          <p>
-            Every attack is one twenty-sided die plus the attacker's combat stat, against a flat class
-            Defence. A natural 20 always lands and hits a quarter harder. The dice are rolled for real —
-            you watch them tumble.
-          </p>
-        </li>
-        <li>
-          <h3>Six disciplines</h3>
-          <p>
-            Barbarian, Knight, Rogue, Ranger, Druid, Mage. Each fights with exactly one of Strength,
-            Dexterity or Intelligence, and each claims a different five-square shape when it deploys.
-          </p>
-        </li>
-        <li>
-          <h3>Ground you have to earn</h3>
-          <p>
-            No free movement. Champions walk the tiles you own, follow the paths around corners, and
-            vault over allies in the way. Cross the board by building a road to the other side.
-          </p>
-        </li>
-        <li>
-          <h3>Forty quests</h3>
-          <p>
-            Ten acts from Bellhaven harbour to Blackglass Keep, each opening on a scene between two
-            people who want different things. Enemy warbands climb the rarity ladder as you go.
-          </p>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ============ THE WORLD ============ -->
-  <section class="band world" id="world">
-    <div class="wrap">
-      <p class="kicker">The world</p>
-      <h2>The Grand Ledger</h2>
-      <div class="two-col reverse">
-        <div class="prose">
-          <p>
-            Calle is governed by an ancient law: everything that lives, dies, or becomes legend is
-            recorded, and its greatest champions are preserved as Character Sheets.
-          </p>
-          <p>
-            Chancellor <strong>Orsen Veyl</strong> — the Blank Regent — holds the White Quill, and he has
-            learned that a name struck from the record is a person the world forgets. Lord Madz and Lady
-            Drenni Strayhand divided their own souls into seven seals rather than let him open the First
-            Page.
-          </p>
-          <p>
-            You were summoned from outside Calle with an empty deck and an old title: <em>Dungeon
-            Master</em>. You have no entry in the Ledger. Veyl can neither predict you nor erase you.
-          </p>
-          <p class="pull">“The Ledger shall preserve what a life was. It shall never assign what a life must be.”</p>
-        </div>
-        <figure class="shot">
-          <img src="assets/story.jpg" alt="A story scene: the hooded Dungeon Master on the left and Sir Garran Vale on the right, facing each other over a dialogue box." loading="lazy" decoding="async" width="1500" height="844">
-          <figcaption>Every quest opens on a conversation.</figcaption>
-        </figure>
-      </div>
-      <figure class="shot wide">
-        <img src="assets/map.jpg" alt="The painted campaign map of Calle, running from Bellhaven in the south-west to Blackglass Keep in the north." loading="lazy" decoding="async" width="1500" height="805">
-        <figcaption>Forty quests across ten acts. The fog lifts as you advance.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- ============ CAST ============ -->
-  <section class="band alt" id="cast">
-    <div class="wrap">
-      <p class="kicker">The cast</p>
-      <h2>Who you meet on the road</h2>
-      <div class="cast-grid">
-        <figure class="card-person">
-          <img src="assets/portraits/dungeon-master.png" alt="The Dungeon Master, hooded in purple and gold, holding a glowing leaf." loading="lazy" decoding="async">
-          <figcaption><strong>The Dungeon Master</strong><span>You. No entry, no fate, no limits.</span></figcaption>
-        </figure>
-        <figure class="card-person">
-          <img src="assets/portraits/edda-quill.png" alt="Edda Quill, a scribe in spectacles holding an open book and a white feather." loading="lazy" decoding="async">
-          <figcaption><strong>Edda Quill</strong><span>Scribe. Knows what the Ledger used to say.</span></figcaption>
-        </figure>
-        <figure class="card-person">
-          <img src="assets/portraits/nym-bellweather.png" alt="Nym Bellweather, a red-haired courier carrying rolled maps." loading="lazy" decoding="async">
-          <figcaption><strong>Nym Bellweather</strong><span>Courier and mapmaker. Nails roads back down.</span></figcaption>
-        </figure>
-        <figure class="card-person">
-          <img src="assets/portraits/sir-garran-vale.png" alt="Sir Garran Vale, a grey-bearded knight in worn plate with a greatsword." loading="lazy" decoding="async">
-          <figcaption><strong>Sir Garran Vale</strong><span>Gave you his sword for one dead man's name.</span></figcaption>
-        </figure>
-        <figure class="card-person">
-          <img src="assets/portraits/sir-aldren-crowe.png" alt="The Harrow Knight in black feathered armour bearing a star sigil." loading="lazy" decoding="async">
-          <figcaption><strong>The Harrow Knight</strong><span>Answers to no name. Not even his own.</span></figcaption>
-        </figure>
-        <figure class="card-person">
-          <img src="assets/portraits/lady-drenni-strayhand.png" alt="Lady Drenni Strayhand, crowned and veiled in white and gold." loading="lazy" decoding="async">
-          <figcaption><strong>Lady Drenni Strayhand</strong><span>Split her soul into seals. Willingly.</span></figcaption>
-        </figure>
-        <figure class="card-person">
-          <img src="assets/portraits/marshall-sorn.png" alt="Marshal Sorn, a masked figure in spiked armour hung with bells, eyes glowing red." loading="lazy" decoding="async">
-          <figcaption><strong>Marshal Sorn</strong><span>Never relieved. Still holding the line.</span></figcaption>
-        </figure>
-        <figure class="card-person villain">
-          <img src="assets/portraits/orsen-veyl.png" alt="Orsen Veyl, grey-haired in black and gold, holding a burning staff." loading="lazy" decoding="async">
-          <figcaption><strong>Orsen Veyl</strong><span>The Blank Regent. He is not wrong about grief.</span></figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ COLLECTION ============ -->
-  <section class="band" id="collect">
-    <div class="wrap">
-      <p class="kicker">The collection</p>
-      <h2>Thirty champions, five tiers</h2>
-      <p class="center-lede">
-        Every champion exists at five rarities and levels to five. Rarity and level climb the same
-        ladder, so a maxed Common still sits below a fresh Legendary — and a maxed Legendary tops
-        everything. Spare copies feed the ones you actually play.
-      </p>
-      <ul class="rarity-row">
-        <li><img src="assets/cards/common.png" alt="" loading="lazy" decoding="async"><span>Common</span></li>
-        <li><img src="assets/cards/uncommon.png" alt="" loading="lazy" decoding="async"><span>Uncommon</span></li>
-        <li><img src="assets/cards/rare.png" alt="" loading="lazy" decoding="async"><span>Rare</span></li>
-        <li><img src="assets/cards/epic.png" alt="" loading="lazy" decoding="async"><span>Epic</span></li>
-        <li><img src="assets/cards/legendary.png" alt="" loading="lazy" decoding="async"><span>Legendary</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ============ FOLLOW ============ -->
-  <section class="band follow" id="follow">
+  <!-- ============ ABOUT ============ -->
+  <section class="band alt" id="about">
     <div class="wrap narrow">
-      <p class="kicker">Stay in the loop</p>
-      <h2>Playtesting is coming</h2>
-      <p class="center-lede">
-        Calle is being built by one person. The Discord is where development actually happens —
-        progress posts, half-finished systems, and first call for playtesters.
-      </p>
-      <div class="cta-row center-row">
-        <a class="btn btn-primary" href="https://discord.gg/guRpmDmBG" target="_blank" rel="noopener">Join the Discord</a>
-        <a class="btn btn-ghost" href="https://www.youtube.com/@GumbiGames" target="_blank" rel="noopener">Watch on YouTube</a>
+      <p class="kicker">About</p>
+      <h2>One person, built the slow way</h2>
+      <div class="prose">
+        <p>
+          GumbiGames is a solo studio. Design, code, systems, story and the fiddly bits in between —
+          all of it done by one person, at the pace that takes.
+        </p>
+        <p>
+          The through-line is tabletop. Real dice, rolled honestly and shown on screen, with rules you
+          could explain to someone across a table in five minutes. No hidden maths, no invisible
+          fudging in the player's favour. If a twenty comes up, you saw it come up.
+        </p>
       </div>
-      <p class="fineprint">No schedule, no spam. Only when there is real news.</p>
     </div>
   </section>
 
-  <!-- ============ STUDIO ============ -->
-  <section class="band alt" id="studio">
+  <!-- ============ CONTACT ============ -->
+  <section class="band" id="contact">
     <div class="wrap narrow center">
-      <p class="kicker">The studio</p>
-      <img class="studio-logo" src="assets/logo.jpg" alt="The GumbiGames logo: gothic lettering in green slime and gold, dripping over scattered dice." loading="lazy" decoding="async" width="1400" height="788">
+      <p class="kicker">Contact</p>
+      <h2>Say hello</h2>
       <p class="center-lede">
-        GumbiGames is a one-person studio. Calle is its first title — design, code, systems and story,
-        built the slow way, with a lot of dice.
+        The Discord is the fastest way to reach me and the first place anything gets announced.
+        For business, press or anything that needs a paper trail, email works.
       </p>
-      <!-- SWAP: email is still a placeholder -->
       <ul class="social">
         <li><a href="https://discord.gg/guRpmDmBG" target="_blank" rel="me noopener">Discord</a></li>
         <li><a href="https://www.youtube.com/@GumbiGames" target="_blank" rel="me noopener">YouTube</a></li>
-        <li><a href="mailto:hello@gumbigames.net">Email</a></li>
+        <li><a href="mailto:Gumbigames199@gmail.com">Email</a></li>
       </ul>
     </div>
   </section>
@@ -272,23 +135,17 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p class="credits">
-      <strong>Calle</strong> — story, design and code by Gumbi ·
-      3D models by <a href="https://kaylousberg.itch.io/" rel="noopener">KayKit</a> ·
-      Soundtrack by EBunny · Built in Unity
-    </p>
+    <p class="credits"><strong>GumbiGames</strong> — made by one person, with a lot of dice.</p>
     <p class="legal">© <span id="year">2026</span> GumbiGames. All rights reserved.</p>
   </div>
 </footer>
 
 <script>
-  // Sticky nav shadow once you leave the hero.
   var nav = document.getElementById('nav');
   var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 40); };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  // Mobile menu.
   var toggle = document.getElementById('navToggle');
   var links = document.getElementById('navLinks');
   toggle.addEventListener('click', function () {
@@ -302,7 +159,6 @@
     }
   });
 
-  // Reveal sections as they come into view (skipped if the visitor prefers less motion).
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
